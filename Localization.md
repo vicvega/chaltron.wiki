@@ -4,8 +4,10 @@ Simply set in `config/application.rb`
 ```ruby
 config.i18n.default_locale = :it
 ```
+### Datatables
+Datatables are initialized [here](https://github.com/vicvega/chaltron/blob/master/app/assets/javascripts/chaltron/main.js.coffee#L7)
 
-To localize `datatables` add the following coffescript
+To modify locale on an already initiallized datatable you have retrieve, destroy and re-initializa, adding the following coffescript to your application
 ```coffeescript
 $(document).on 'page:change', ->
   $('.datatable').DataTable({
