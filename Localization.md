@@ -5,7 +5,7 @@ Simply set in `config/application.rb`
 config.i18n.default_locale = :it
 ```
 
-To localize `datatables` add the following coffescritp
+To localize `datatables` add the following coffescript
 ```coffeescript
 $(document).on 'page:change', ->
   $('.datatable').DataTable({
