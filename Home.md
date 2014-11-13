@@ -1,3 +1,3 @@
 Welcome to the chaltron wiki!
 
-* [Localization](../Localization)
+ * [[Localization|Localization]]
