@@ -25,3 +25,27 @@ class GoodOldController < ApplicationController
   end
 end
 ```
+
+### Permission
+Using [cancancan](https://github.com/CanCanCommunity/cancancan/) you can set permission to access logs, modifying `app/models/ability.rb` as follows
+
+```ruby
+class Ability
+  include CanCan::Ability
+
+  def initialize(user)
+   
+    # See the wiki for details:
+    # https://github.com/CanCanCommunity/cancancan/wiki/Defining-Abilities
+    
+    ...
+
+    if user.is?(:duper_user)
+      # user with role :duper_user can read just logs in 'super_duper' category
+      can :read, Log, category: 'super_duper' 
+    end
+    
+  end
+end
+
+```
