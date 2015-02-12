@@ -1,4 +1,5 @@
 Welcome to the chaltron wiki!
 
- * [[Localization|Localization]]
+ * [[How to localize chaltron|Localization]]
  * [[Datatables|Datatables]]
+ * [[Log|Log]]
