@@ -4,7 +4,7 @@
 
  * `message`
  * `category`
- * `severity` (one of `%w( info debug error )`)
+ * `severity`, included in `%w( info debug error )`
 
 In your own controller you can generate log messages using
 
