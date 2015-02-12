@@ -2,4 +2,4 @@ Welcome to the `chaltron` wiki!
 
  * [[Localization|Localization]] 
  * [[Datatables|Datatables]]
- * [[Log|Log]]
+ * [[Log messages|Log]]
