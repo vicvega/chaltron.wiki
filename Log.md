@@ -50,3 +50,12 @@ class Ability
 end
 
 ```
+
+### Syslog
+You can have a copy of all log messages in `syslog`. Look in `config/initializers/chaltron.rb`
+
+```ruby
+  # If syslog enabled, all Log records will be available also in syslog flow
+  # config.enable_syslog = false
+  # config.syslog_facility = Syslog::LOG_SYSLOG
+``` 
