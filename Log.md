@@ -18,13 +18,14 @@ You can also define a default category for all logs in a controller, as follows
 
 ```ruby
 class GoodOldController < ApplicationController
-  default_log_category 'super duper'
+  default_log_category :super_duper
 
   def do_something
-    debug('Doing something')  # generate a debug message with category 'super duper'
+    debug('Doing something')  # generate a debug message with category :super_duper
   end
 end
 ```
+Remember also to localize your own category in a `locale` file under `chaltron.logs.category`, as done [here](https://github.com/vicvega/chaltron/blob/master/config/locales/en.yml#L32)
 
 ### Permission
 Using [cancancan](https://github.com/CanCanCommunity/cancancan/) you can set permission to access logs, modifying `app/models/ability.rb` as follows
