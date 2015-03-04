@@ -25,5 +25,5 @@ To allow all LDAP users authentication without further abilitation, set `ldap_al
 config.ldap_allow_all = true
 
 # Default roles granted to new users (if automatically created)
-# config.default_roles = []
+config.default_roles = [ role1, role2 ]
 ```
