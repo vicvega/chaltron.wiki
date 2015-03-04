@@ -29,3 +29,4 @@ class Ability
 end
 
 ```
+See [`cancancan` wiki](https://github.com/CanCanCommunity/cancancan/wiki) for details
