@@ -11,3 +11,21 @@ en:
   roles:
     my_custom_role: Some special role
 ``` 
+All permissions are stored in `app/models/ability.rb`. Here follows default permissions
+```ruby
+class Ability
+  include CanCan::Ability
+
+  def initialize(user)
+    user ||= User.new
+    if user.is?(:user_admin)
+      can :manage, User
+      can :read, Log, category: 'user_admin'
+    end
+    if user.is?(:admin)
+      can :read, Log
+    end
+  end
+end
+
+```
