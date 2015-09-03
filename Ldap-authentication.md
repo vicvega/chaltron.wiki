@@ -9,9 +9,9 @@ Devise.setup do |config|
       uid:      'sAMAccountName',
       port:     636,
       method:   :ssl
-      bind_dn:  'default_bind_dn', 
-      password: 'password',
-      name_proc: Proc.new {|name| name.gsub(/@.*$/,'')}
+      #bind_dn:  'default_bind_dn', 
+      #password: 'password',
+      #name_proc: Proc.new {|name| name.gsub(/@.*$/,'')}
 end
 ```
 
