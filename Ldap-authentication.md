@@ -4,7 +4,7 @@ An example follows
 ```ruby
 Devise.setup do |config|
   config.omniauth :ldap,
-      host:     '10.101.10.1','directory.services.external.local',
+      host:     '10.101.10.1',
       base:     'dc=intridea, dc=com',
       uid:      'sAMAccountName',
       port:     636,
