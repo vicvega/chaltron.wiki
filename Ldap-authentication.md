@@ -17,7 +17,7 @@ end
 
 Now you can search and allow single user to authenticate through `Administration/Users` menu
 
-To allow all LDAP users authentication without further abilitation, set `ldap_allow_all = true` in `config\initializers\chaltron.rb`, where you can also set roles for LDAP users
+To allow all LDAP users authentication without further abilitation, set `ldap_allow_all = true` in `config/initializers/chaltron.rb`, where you can also set roles for LDAP users
 
 ```ruby
 # If ldap enabled (see config/initializers/devise.rb), set this to true to
