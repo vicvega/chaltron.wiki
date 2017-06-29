@@ -65,12 +65,18 @@ Rails.application.config.to_prepare do
       user = ::User.where(provider: oauth.provider, extern_uid: oauth.uid).last
 
       #
-      # Here you may want to 
+      # Here you may want to identify a user already signed in with a different strategy.
+      # In this case you may want to use email as unique key for users (even with different login strategies)
       #
-      user = ::User.find_by(email: oauth.info.email) if user.nil?
+      # see https://github.com/vicvega/chaltron/blob/master/lib/chaltron/ldap/user.rb#L48
+      #
+      if user.nil?
+        user = ::User.find_by(email: oauth.info.email) 
+        user.update_attributes!(extern_uid: oauth.uid, provider: oauth.provider) unless user.nil?
+      end
 
       #
-      # If first login, create user 
+      # If first login, create a new user 
       #
       if user.nil?
         user = ::User.new(
