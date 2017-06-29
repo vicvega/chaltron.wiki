@@ -4,19 +4,19 @@ Start from a brand new `chatron` application.
 
 Add the gem providing the strategy you want to use (I'm using [`omniauth-gitlab`](https://github.com/linchus/omniauth-gitlab) here)
 
-```
+```ruby
 gem 'omniauth-gitlab'
 ```
 
 and install it
 
-```
+```ruby
 bundle
 ```
 
 You need to configure it in an initializers script (`config/initializers/omniauth.rb`, for example)
 
-```
+```ruby
 Devise.setup do |config|
   config.omniauth :gitlab,
     'YOUR_APPLICATION_ID',
@@ -32,7 +32,7 @@ end
 ``` 
 
 This will automatically generate a couple of new routes
-```
+```ruby
 $ rails routes
 ...
   user_gitlab_omniauth_authorize GET|POST /users/auth/gitlab(.:format)          chaltron/omniauth_callbacks#passthru
