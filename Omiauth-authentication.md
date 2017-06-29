@@ -101,3 +101,65 @@ Rails.application.config.to_prepare do
   end
 end
 ```
+
+Now you may want to modify the (login view)[https://github.com/vicvega/chaltron/blob/master/app/views/devise/sessions/new.html.erb], creating a `app/views/devise/sessions/new.html.erb` file
+```erb
+<div class='container login-box'>
+  <div class='panel panel-primary'>
+    <div class='panel-heading'><h4><%= t '.title' %></h4></div>
+    <div class='panel-body'>
+
+      <% if ldap_enabled? %>
+        <div class='col-sm-offset-3 col-sm-9'>
+          <ul class='nav nav-tabs' role='tablist'>
+            <li class='active'>
+              <%= link_to 'LDAP', '#tab-ldap', data: {toggle: 'tab'} %>
+            </li>
+            <li>
+              <%= link_to 'Standard', '#tab-local', data: {toggle: 'tab'} %>
+            </li>
+          </ul>
+        </div>
+        <div class='tab-content'>
+          <div id='tab-ldap' class='tab-pane active'>
+            <%= render partial: 'devise/sessions/new_ldap' %>
+          </div>
+          <div id='tab-local' class='tab-pane'>
+            <%= render partial: 'devise/sessions/new_local' %>
+          </div>
+        </div>
+      <% else %>
+        <!-- LDAP not enabled -->
+        <%= render partial: 'devise/sessions/new_local' %>
+      <% end %>
+      <hr>
+      <%= render partial: 'devise/sessions/omniauth_box' %>
+    </div>
+  </div>
+</div>
+
+```
+
+Which is the same as the [default](https://github.com/vicvega/chaltron/blob/master/app/views/devise/sessions/new.html.erb) with a couple of lines more     
+```erb
+ <hr>
+ <%= render partial: 'devise/sessions/omniauth_box' %>
+```
+
+And create the partial `app/views/devise/sessions/_omniauth_box.html.erb`
+
+```erb
+Sign in with
+<%= link_to user_gitlab_omniauth_authorize_path do %>
+  <%= image_tag 'gitlab.png', class: 'omniauth-image' %>
+<% end %>
+```
+
+A bit of stylesheets (`app/assets/stylesheets/omniauth.scss`)
+```scss
+.omniauth-image {
+  margin-left: 10px;
+  height: 32px;
+  width: 32px;
+}
+```
