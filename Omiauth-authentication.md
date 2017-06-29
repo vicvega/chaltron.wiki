@@ -103,7 +103,7 @@ Rails.application.config.to_prepare do
 end
 ```
 
-Now you may want to modify the (login view)[https://github.com/vicvega/chaltron/blob/master/app/views/devise/sessions/new.html.erb], creating a `app/views/devise/sessions/new.html.erb` file
+Now you may want to modify the [deafult `chaltron` login view](https://github.com/vicvega/chaltron/blob/master/app/views/devise/sessions/new.html.erb), creating a `app/views/devise/sessions/new.html.erb` file
 ```erb
 <div class='container login-box'>
   <div class='panel panel-primary'>
