@@ -1,6 +1,6 @@
 Here is how to extend `chaltron` to include other `oauth` authentication strategies (just like `twitter`, `facebook`... see [here](https://github.com/omniauth/omniauth/wiki/list-of-strategies) a list of strategies) using `devise` and `omniauth`
 
-Start from a brand new `chatron` application.
+Start from a brand new `chaltron` application.
 
 Add the gem providing the strategy you want to use (I'm using [`omniauth-gitlab`](https://github.com/linchus/omniauth-gitlab) here)
 
