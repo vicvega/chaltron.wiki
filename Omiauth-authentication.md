@@ -10,7 +10,7 @@ gem 'omniauth-gitlab'
 
 and install it
 
-```ruby
+```
 bundle
 ```
 
@@ -32,7 +32,7 @@ end
 ``` 
 
 This will automatically generate a couple of new routes
-```ruby
+```
 $ rails routes
 ...
   user_gitlab_omniauth_authorize GET|POST /users/auth/gitlab(.:format)          chaltron/omniauth_callbacks#passthru
@@ -43,3 +43,55 @@ $ rails routes
 The first one (`/users/auth/gitlab`) will trigger a gitlab call for credentials.
 The second one is the callback method you need to add in [`Chalton::OmniauthCallbacksController`](https://github.com/vicvega/chaltron/blob/master/app/controllers/chaltron/omniauth_callbacks_controller.rb)
 
+
+Here is a sample implementation (may be in the same `config/initializers/omniauth.rb` file)
+
+```ruby
+Rails.application.config.to_prepare do
+  Chaltron::OmniauthCallbacksController.class_eval do
+
+    def gitlab
+
+      # here oauth contains all user information provided by gitlab
+      # you may want to see what is included
+      # puts '##########################################'
+      # puts oauth.inspect
+      # puts '##########################################'
+      
+      # 
+      # search for a User already signed in with provider gitlab and the same uid
+      # note that extern_uid is unique in the scope of provider
+      #
+      user = ::User.where(provider: oauth.provider, extern_uid: oauth.uid).last
+
+      #
+      # Here you may want to 
+      #
+      user = ::User.find_by(email: oauth.info.email) if user.nil?
+
+      #
+      # If first login, create user 
+      #
+      if user.nil?
+        user = ::User.new(
+          provider: oauth.provider,
+          extern_uid: oauth.uid,
+          username: oauth.info.username.to_s.force_encoding('utf-8'),
+          fullname: oauth.info.name.to_s.force_encoding('utf-8'),
+          email: oauth.info.email,
+          password: Devise.friendly_token[0,20],
+        )
+        # you may want to assign default roles here
+        # user.roles = ["role1", "role2"]
+        user.save!
+      end
+
+      #
+      # Log, login and go!
+      #
+      info I18n.t('chaltron.logs.login_via', user: user.display_name, provider: 'gitlab')
+      sign_in_and_redirect(user)
+    end
+  end
+end
+```
