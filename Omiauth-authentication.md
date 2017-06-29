@@ -21,7 +21,8 @@ Devise.setup do |config|
   config.omniauth :gitlab,
     'YOUR_APPLICATION_ID',
     'YOUR_SECRET',
-     # if you need other options, see https://github.com/linchus/omniauth-gitlab/blob/master/README.md#installation 
+     # if you need other options, 
+     # see https://github.com/linchus/omniauth-gitlab/blob/master/README.md#installation 
      # client_options: {
      #   site: 'https://gitlab.YOURDOMAIN.com',
      #   authorize_url: '/oauth/authorize',
