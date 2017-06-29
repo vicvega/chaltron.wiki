@@ -155,7 +155,7 @@ Sign in with
 <% end %>
 ```
 
-A bit of stylesheets (`app/assets/stylesheets/omniauth.scss`)
+Just add a bit of stylesheets (`app/assets/stylesheets/omniauth.scss`)
 ```scss
 .omniauth-image {
   margin-left: 10px;
@@ -163,3 +163,7 @@ A bit of stylesheets (`app/assets/stylesheets/omniauth.scss`)
   width: 32px;
 }
 ```
+
+and get your favorite `gitlab.png` [here](https://about.gitlab.com/press/).
+
+Enjoy!
