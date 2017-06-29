@@ -5,4 +5,4 @@ Welcome to the `chaltron` wiki!
  * [[Datatables|Datatables]]
  * [[Log messages|Log]]
  * [[Ldap authentication|Ldap authentication]]
-
+ * [[Omniauth authentication|Omiauth authentication]]
