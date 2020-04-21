@@ -96,8 +96,9 @@ Rails.application.config.to_prepare do
       #
       # Log, login and go!
       #
-      info I18n.t('chaltron.logs.login_via', user: user.display_name, provider: 'gitlab')
-      sign_in_and_redirect(user)
+      # use event option to trigger warden callback 
+      sign_in_and_redirect(user, event: :authentication)
+      set_flash_message(:notice, :success, kind: 'gitlab')
     end
   end
 end
